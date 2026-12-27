@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy>=2
+psycopg[binary]
+langgraph
+langchain-groq
+openpyxl
+pika
+pytest
+pydantic[email]
+alembic

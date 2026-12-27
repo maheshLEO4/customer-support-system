@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Customer support</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>Support desk</h1><div><button id="theme"></button><button id="account">Sign in</button><button id="new">New chat</button></div></header>
+<main>
+<form id="lf" class="row" hidden><input id="em" type="email" aria-label="Email" placeholder="Email" required><input id="pw" type="password" aria-label="Password" placeholder="Password" required><button class="primary">Sign in</button></form>
+<div id="pastrow" class="row" hidden><select id="past" aria-label="Past conversations"></select></div>
+<div id="chat" aria-live="polite"></div><div id="chips"></div><div id="info" role="status"></div>
+<form id="rate" class="row" hidden><span>Rate our support:</span><span id="stars"></span><input id="comment" maxlength="500" placeholder="Comment (optional)" aria-label="Comment"><button>Send rating</button></form>
+<form id="f"><textarea id="i" rows="2" maxlength="4000" aria-label="Message" placeholder="Type your message" required></textarea><button class="primary">Send</button></form>
+</main>
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;let cid=localStorage.getItem('cid'),token='',shown='',busy=false;
+const auth=()=>({'Content-Type':'application/json',...(token&&{Authorization:'Bearer '+token})});
+function theme(dark){root.classList.toggle('dark',dark);$('theme').textContent=dark?'Light':'Dark'}
+const saved=localStorage.getItem('theme');theme(saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
+$('theme').onclick=()=>{const d=!root.classList.contains('dark');localStorage.setItem('theme',d?'dark':'light');theme(d)};
+function add(role,text){const p=document.createElement('p');p.className=role;p.textContent=text;$('chat').append(p);$('chat').scrollTop=1e9;return p}
+function note(text){$('info').textContent=text}
+function welcome(){shown='';$('rate').hidden=true;$('chat').replaceChildren();add('support','Hi! How can we help you today?');$('chips').hidden=false;note('')}
+['How do I reset my password?','How do I track my order?','How do I request a refund?'].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>{$('i').value=q;$('f').requestSubmit()};$('chips').append(b)});
+async function load(){if(!cid||busy)return;const id=cid,r=await fetch('/conversations/'+id,{headers:auth()});if(!r.ok||busy||id!==cid)return;const d=await r.json(),now=JSON.stringify(d);
+if(now===shown||!d.messages.length)return;shown=now;$('chips').hidden=true;$('rate').hidden=false;$('chat').replaceChildren();d.messages.forEach(m=>add(m.role,m.body));
+$('info').replaceChildren(...d.tickets.map(t=>{const s=document.createElement('span');s.textContent='Ticket '+t.id.slice(0,8)+': '+t.status;s.title=t.id;return s}))}
+$('f').onsubmit=async e=>{e.preventDefault();const text=$('i').value.trim();if(!text||busy)return;busy=true;const send=e.target.querySelector('button');send.disabled=true;
+$('chips').hidden=true;const mine=add('customer',text),wait=add('support','Typing…');$('i').value='';
+try{const r=await fetch('/chat',{method:'POST',headers:auth(),body:JSON.stringify({message:text,conversation_id:cid})});
+if(!r.ok)throw new Error(r.status===429?'Too many messages. Please wait a minute.':r.status===401?'Please sign in again.':'Message not sent. Please try again.');
+const d=await r.json();cid=d.conversation_id;if(!token)localStorage.setItem('cid',cid);wait.textContent=d.reply;note('')}
+catch(x){mine.remove();wait.remove();$('i').value=text;note(x.message)}
+busy=false;send.disabled=false;shown='';load()};
+$('i').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
+$('new').onclick=()=>{cid=null;localStorage.removeItem('cid');$('past').value='';welcome()};
+$('account').onclick=()=>{if(token){location.reload()}else $('lf').hidden=!$('lf').hidden};
+$('lf').onsubmit=async e=>{e.preventDefault();const r=await fetch('/login',{method:'POST',headers:auth(),body:JSON.stringify({email:$('em').value,password:$('pw').value})});
+if(!r.ok)return note('Sign-in failed. Check your email and password.');token=(await r.json()).token;$('pw').value='';$('lf').hidden=true;$('account').textContent='Sign out';cid=null;welcome();
+const ids=await(await fetch('/me/conversations',{headers:auth()})).json();$('past').replaceChildren(new Option('New conversation',''),...ids.map((x,i)=>new Option('Conversation '+(ids.length-i),x)));$('pastrow').hidden=false};
+$('past').onchange=()=>{cid=$('past').value||null;welcome();load()};
+let stars=0;
+const paint=()=>[...$('stars').children].forEach((b,i)=>{b.textContent=i<stars?'★':'☆';b.setAttribute('aria-pressed',i<stars)});
+for(let n=1;n<=5;n++){const b=document.createElement('button');b.type='button';b.className='star';b.setAttribute('aria-label',n+' stars');b.onclick=()=>{stars=n;paint()};$('stars').append(b)}paint();
+$('rate').onsubmit=async e=>{e.preventDefault();if(!stars)return note('Choose a star rating first.');
+const r=await fetch('/conversations/'+cid+'/feedback',{method:'POST',headers:auth(),body:JSON.stringify({stars,comment:$('comment').value})});
+if(r.ok){$('rate').hidden=true;stars=0;paint();$('comment').value=''}note(r.ok?'Thanks for your feedback.':'Rating not sent. Please try again.')};
+welcome();load();setInterval(load,10000);
+</script></body></html>

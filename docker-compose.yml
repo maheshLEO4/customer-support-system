@@ -1,0 +1,26 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["127.0.0.1:15672:15672"]
+    volumes: ["rabbit:/var/lib/rabbitmq"]
+    hostname: rabbitmq
+    healthcheck: {test: ["CMD", "rabbitmq-diagnostics", "ping"], interval: 10s, retries: 10}
+  init:
+    build: .
+    env_file: .env
+    command: python -m app.db
+  api:
+    build: .
+    env_file: .env
+    command: uvicorn app.main:app --host 0.0.0.0
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {init: {condition: service_completed_successfully}}
+  worker:
+    build: .
+    env_file: .env
+    environment: {RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672/"}
+    command: python -m app.worker
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      init: {condition: service_completed_successfully}
+volumes: {rabbit: {}}
