@@ -477,20 +477,7 @@ uv run python -m pytest -q
 
 <a id="project-status"></a>
 
-## ⚠️ Project Status
 
-Customer Support System is a working prototype.
-
-Before real-world deployment:
-
-- Complete end-to-end testing with Groq, Gmail, Supabase and RabbitMQ.
-- Improve FAQ retrieval and multilingual ticket handling.
-- Add ticket notifications.
-- Strengthen response fact-checking.
-- Verify LangSmith tracing and data-handling settings.
-- Review database access policies and deployment security.
-
----
 
 <div align="center">
 
