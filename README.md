@@ -1,6 +1,6 @@
- <div align="center">
+<div align="center">
 
-# 🟠 Customer Support System
+# 🟠 Support Desk
 
 ### Instant answers for everyday questions. Real people when it matters.
 
@@ -11,7 +11,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-ea580c?style=for-the-badge&logo=supabase&logoColor=white)
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-000000?style=for-the-badge&logo=rabbitmq&logoColor=white)
 
-[About](#-about) · [Features](#-features) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Configuration](#️-configuration) · [Testing](#-testing) · [Troubleshooting](#-troubleshooting)
+[About](#-about) · [Features](#-features) · [Architecture](#-architecture) · [Quick start](#-quick-start) · [Configuration](#%EF%B8%8F-configuration) · [Testing](#-testing) · [Troubleshooting](#-troubleshooting)
 
 </div>
 
@@ -19,103 +19,68 @@
 
 ## 📖 About
 
-**Customer Support System** is an AI-assisted customer support platform that answers common questions from a FAQ knowledge base and routes issues requiring human attention into department-based tickets. Customers can use web chat or email, while support agents manage tickets and review AI-generated reply drafts through a staff console.
+**Support Desk** is a customer support system. It answers common questions automatically and passes problems that need a person to your team.
 
-It combines automated response generation, ticket routing, quality checks, and human-in-the-loop support in one workflow.
+Each message, from web chat or email, goes through five LangGraph steps:
+
+| Step | What it does |
+|---|---|
+| 🔍 **Triage** | Works out the issue, department and priority |
+| 🗃️ **Context** | Finds matching FAQs, recent messages and, for signed-in customers, their order |
+| 🧩 **Resolution** | Decides whether to answer, ask for more detail or raise a ticket |
+| ✍️ **Response** | Writes the reply |
+| ✅ **Quality check** | Blocks certain false promises and unsupported numbers |
+
+> 💡 “How do I reset my password?” gets an answer, while “I was charged twice” normally becomes a Billing ticket.
 
 ## ✨ Features
 
-| 👤 Customer Experience | 🎧 Staff Console | 🤖 AI & Automation |
+| 👤 Customers | 🎧 Support team | 🤖 Automation |
 |---|---|---|
-| Web chat and email support | Department ticket queues | FAQ-based automatic answers |
-| View ticket status and past conversations | Ticket search, history, assignment and internal notes | Intent, category, department and priority triage |
-| Submit star ratings | AI reply drafts for agent review | Context retrieval from FAQs and recent messages |
-| Light and dark mode | FAQ editor and test chat with agent logs | Response quality checks and duplicate-ticket protection |
-| Account-based access to order details | Email controls and activity logs | Gmail listener with threaded replies to allowed senders |
+| Web chat and email | Ticket search and department queues | FAQ-based answers |
+| Ticket status | Replies, internal notes, assignment | AI reply drafts to accept or rewrite |
+| Past conversations when signed in | FAQ management | Gmail listener with threaded replies |
+| Star ratings | Test chat with live agent log | Duplicate-ticket protection |
+| Light and dark mode | Light and dark mode | Reply checks before sending |
 
 ## 🧭 Architecture
 
 ```mermaid
 flowchart TD
-    A[Web Chat / Email] --> B[FastAPI]
-    B --> C[LangGraph Support Workflow]
-    C --> D[FAQ and Conversation Context]
-    D --> E[AI Response and Quality Check]
-    E --> F{Resolution}
-    F --> G[Customer Reply]
-    F --> H[Ticket Routing]
-    H --> I[PostgreSQL]
-    H --> J[RabbitMQ Queues]
-    I --> K[Staff Console]
-    J --> K
-    K --> L[Agent Reply / Ticket Update]
+    A([Web chat / Email]):::dark --> B[FastAPI]:::dark
+    B --> C[Triage]:::agent --> D[Context]:::agent --> E[Resolution]:::agent --> F[Response]:::agent --> G[Quality check]:::agent
+    G --> H{Decision}:::router
+    H -->|answered| I([Reply to customer]):::ok
+    H -->|needs a person| J([Ticket]):::router
+    J --> K[(PostgreSQL)]:::dark
+    K --> L[Worker] --> M[[RabbitMQ department queues]]:::dark
+    classDef dark fill:#111,stroke:#ea580c,color:#fff
+    classDef agent fill:#fff7ed,stroke:#ea580c,color:#111
+    classDef router fill:#ea580c,stroke:#111,color:#fff
+    classDef ok fill:#166534,stroke:#111,color:#fff
 ```
 
-**Department queues:** `technical_support` · `billing_payments` · `delivery_logistics` · `returns_refunds` · `account_management` · `dead_letter`
+**Queues:** `technical_support` · `billing_payments` · `delivery_logistics` · `returns_refunds` · `account_management` · `dead_letter`
 
-## 🧠 Message Workflow
+## 🚀 Quick start
 
-1. **Triage** — identify intent, issue category, department and priority.
-2. **Context retrieval** — find relevant FAQs and recent messages; retrieve order details only for authenticated customers.
-3. **Resolution** — answer the question, ask for clarification, or create/update a ticket.
-4. **Response generation** — prepare a customer-facing reply.
-5. **Quality check** — check for unsupported numbers and certain false promises; retry once if needed.
-6. **Routing** — send the reply or route the issue to the appropriate ticket queue.
-
-Greetings and thank-you messages are handled directly without invoking the AI workflow.
-
-## 🎫 Ticket Lifecycle
-
-`Open` → `Assigned` → `In Progress` ⇄ `Pending Customer` / `Pending Internal Team` → `Resolved` → `Closed`
-
-- General questions are answered without creating tickets.
-- Follow-up messages are attached to an existing open ticket.
-- A clearly different issue creates a separate ticket.
-- A resolved issue repeated in the same conversation can reopen its ticket.
-
-| Department | Typical Issues |
-|---|---|
-| Technical Support | Errors, crashes and technical problems |
-| Billing & Payments | Duplicate or failed charges |
-| Delivery & Logistics | Tracking and missing packages |
-| Returns & Refunds | Refund requests and damaged products |
-| Account Management | Passwords, locked accounts and subscriptions |
-
-## 🛠️ Technology Stack
-
-| Area | Technology |
-|---|---|
-| Backend API | Python, FastAPI |
-| AI workflow | LangGraph, LangChain, Groq (`openai/gpt-oss-120b`) |
-| Database | Supabase PostgreSQL, SQLAlchemy, Alembic |
-| Messaging queues | RabbitMQ with dead-letter queue |
-| Staff console | React, Vite, Tailwind CSS |
-| Customer chat | HTML, CSS, JavaScript |
-| Testing | Pytest, mock AI, SQLite |
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- A Supabase project
-- A Groq API key
-- Docker Compose **or** `uv` and Node.js 20+
-- Gmail credentials only if email support is required
-
-Create your environment file and configure the required values:
+You need a **Supabase** project and a **Groq** API key. Gmail is only needed for email.
 
 ```bash
-cp .env.example .env
+cp .env.example .env     # then fill it in
 ```
 
-### 🐳 Option A: Docker
+<details open>
+<summary><b>🐳 Option A: Docker</b></summary>
 
 ```bash
 docker compose up --build
 docker compose run --rm api python -m app.auth you@example.com admin
 ```
+</details>
 
-### ⚡ Option B: Local Setup with uv
+<details>
+<summary><b>⚡ Option B: uv (no Docker; Node.js 20+ required)</b></summary>
 
 ```bash
 uv venv --python 3.12
@@ -126,95 +91,90 @@ uv run --env-file .env python -m app.auth you@example.com admin
 uv run --env-file .env python -m uvicorn app.main:app
 ```
 
-### Optional Queue Worker
-
-Start this in a separate terminal when RabbitMQ is configured:
+Optional queue worker (needs RabbitMQ and `RABBITMQ_URL`), in a second terminal:
 
 ```bash
 uv run --env-file .env python -m app.worker
 ```
-
-### Application URLs
-
-| Page | URL |
-|---|---|
-| Customer chat | http://localhost:8000 |
-| Staff console | http://localhost:8000/console |
-| API documentation | http://localhost:8000/docs |
+</details>
 
 > [!IMPORTANT]
-> **Enable Row Level Security (RLS) on your Supabase tables before adding real customer data.** Use the SQL Editor in a Supabase project dedicated to this application and review the required access policies. Enabling RLS alone does not create policies that grant the intended access.
+> **Protect your Supabase tables** after the first setup and before adding real data. Run this in the SQL Editor, on a project used only for this app:
+> ```sql
+> do $$ declare t record; begin
+>   for t in select tablename from pg_tables where schemaname = 'public' loop
+>     execute format('alter table public.%I enable row level security', t.tablename);
+>   end loop;
+> end $$;
+> ```
+
+| Page | Address |
+|---|---|
+| 💬 Customer chat | http://localhost:8000 |
+| 🖥️ Staff console | http://localhost:8000/console |
+| 📘 API docs | http://localhost:8000/docs |
 
 ## ⚙️ Configuration
 
 | Variable | Purpose |
 |---|---|
-| `DATABASE_URL` | Supabase Session Pooler URL using `postgresql+psycopg://` |
-| `GROQ_API_KEY` | API key for the Groq model provider |
-| `GROQ_MODEL` | Model name; defaults to `openai/gpt-oss-120b` |
-| `SECRET_KEY` | At least 32 random characters for signing login tokens |
-| `GMAIL_ADDRESS` | Support inbox address |
-| `GMAIL_APP_PASSWORD` | Gmail app password, not your normal account password |
-| `MAIL_ALLOWED_SENDERS` | Comma-separated allowed senders; `*` allows everyone, empty allows nobody |
-| `RABBITMQ_URL` | RabbitMQ connection URL for the queue worker; Docker configures it automatically |
+| `DATABASE_URL` | Supabase **Session pooler** string, starting `postgresql+psycopg://` |
+| `GROQ_API_KEY` | Groq key |
+| `GROQ_MODEL` | Default `openai/gpt-oss-120b` |
+| `SECRET_KEY` | At least 32 random characters, used to sign logins |
+| `GMAIL_ADDRESS` | Support inbox |
+| `GMAIL_APP_PASSWORD` | Gmail app password (not your normal password) |
+| `MAIL_ALLOWED_SENDERS` | Who gets auto-replies: comma-separated, `*` for everyone, empty for nobody |
+| `RABBITMQ_URL` | Worker only; Docker sets it for you |
 
 ## 👥 Roles
 
-| Role | Permissions |
+| Role | Can do |
 |---|---|
-| `admin` | All staff actions, FAQ management and email controls |
-| `agent` | Ticket management, reply drafts, test chat and logs |
-| `customer` | Own conversations and authorized order information |
+| 🔴 `admin` | Everything, including email controls and FAQ changes |
+| 🟠 `agent` | Tickets, drafts, test chat and logs |
+| ⚫ `customer` | Own conversations and orders |
 
-Create a user with:
+Create any of them with `python -m app.auth EMAIL ROLE`.
 
-```bash
-python -m app.auth EMAIL ROLE
-```
+## 🎫 Tickets
 
-## 📚 Knowledge Base & Prompts
+`Open` → `Assigned` → `In Progress` ⇄ `Pending Customer` / `Pending Internal Team` → `Resolved` → `Closed`
 
-- **FAQs:** initially loaded from `data/faq_knowledge_base.xlsx` when the FAQ table is empty; edit them later through the staff console.
-- **Prompts:** stored in `app/prompts/` (`triage.txt`, `response.txt`, `draft.txt`). Restart the app after changing them.
-- **Orders:** add records to the `orders` table. Order details are available only to the authenticated customer who owns them and are not exposed through email.
+- General questions are answered without a ticket.
+- Follow-ups join the open ticket. A clearly different problem gets its own.
+- A repeat of a resolved issue in the same conversation reopens it.
 
-## 🗂️ Project Structure
+## 📚 Knowledge and prompts
+
+- **FAQs:** loaded from `data/faq_knowledge_base.xlsx` only when the table is empty. Edit them in the console afterwards.
+- **Prompts:** `app/prompts/` (`triage.txt`, `response.txt`, `draft.txt`). Restart after editing.
+- **Orders:** add rows to the `orders` table. Only the signed-in owner can see them.
+
+## 🗂️ Project layout
 
 ```text
-app/          API, AI workflow, email listener, worker and prompts
+app/          API, agents, email listener, worker, prompts
 frontend/     React staff console (Vite + Tailwind)
-static/       Customer chat interface
+static/       Customer chat page
 migrations/   Alembic database migrations
 tests/        Automated tests
-data/         FAQ knowledge base workbook
+data/         FAQ workbook
 ```
 
 ## 🧪 Testing
 
-Build the staff console before running the tests. The test suite uses a mock AI and SQLite, so it does not verify live Groq, Gmail, Supabase or RabbitMQ integrations.
+Build the console first. Tests use a mock AI and SQLite.
 
 ```bash
 uv run python -m pytest -q
 ```
 
-## 🛠️ Troubleshooting
+## 🛠 Troubleshooting
 
-| Problem | What to Check |
+| Problem | Check |
 |---|---|
-| Many questions are escalated to staff | Verify `GROQ_API_KEY`, `GROQ_MODEL` and server logs |
-| Email replies are not sent | Confirm the listener is running, the sender is allowed and the message is unread |
-| Staff console does not load | Run `npm run build` inside `frontend/` |
-| Sign-in fails | Check `SECRET_KEY` and confirm the user account exists |
-| Tickets remain queued | Confirm RabbitMQ and the worker are running; current workers may only log queued tickets |
-
-## ⚠️ Customer Support System Status
-
-Customer Support System is a working prototype. Before real-world deployment, complete end-to-end testing with Groq, Gmail, Supabase and RabbitMQ; improve FAQ retrieval and multilingual ticket rules; add ticket notifications; strengthen fact checking; and make logs and rate limits persistent across restarts.
-
----
-
-<div align="center">
-
-**Built to automate routine support while keeping people in control of complex cases.**
-
-</div>
+| Many questions go to the team | `GROQ_API_KEY`, `GROQ_MODEL` and the server log |
+| No email replies | Listener started, sender allowed, message still unread |
+| `/console` does not load | Run `npm run build` in `frontend/` |
+| Sign-in fails | `SECRET_KEY` length, and that the account was created |
