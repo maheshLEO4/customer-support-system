@@ -1,31 +1,34 @@
+
 # 🟠 Customer Support System
 
 <div align="center">
 
-## AI-powered support with intelligent ticket management.
+### AI-Powered Customer Support & Intelligent Ticket Management
 
-![Python](https://img.shields.io/badge/Python-3.11+-ea580c?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-000000?style=for-the-badge&logo=fastapi&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-ea580c?style=for-the-badge)
-![React](https://img.shields.io/badge/React-000000?style=for-the-badge&logo=react&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-ea580c?style=for-the-badge&logo=supabase&logoColor=white)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-000000?style=for-the-badge&logo=rabbitmq&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-AI_Workflow-8B5CF6?style=for-the-badge)
+![React](https://img.shields.io/badge/React-Frontend-149ECA?style=for-the-badge&logo=react&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-Message_Queues-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
 
-[![About](https://img.shields.io/badge/About-ea580c?style=for-the-badge)](#-about)
-[![Features](https://img.shields.io/badge/Features-111827?style=for-the-badge)](#-features)
-[![Screens](https://img.shields.io/badge/Screens-ea580c?style=for-the-badge)](#️-screens)
-[![Architecture](https://img.shields.io/badge/Architecture-111827?style=for-the-badge)](#-architecture)
-[![API](https://img.shields.io/badge/API-ea580c?style=for-the-badge)](#-api-reference)
+[![About](https://img.shields.io/badge/About-2563EB?style=for-the-badge)](#about)
+[![Features](https://img.shields.io/badge/Features-0891B2?style=for-the-badge)](#features)
+[![Screens](https://img.shields.io/badge/Screens-7C3AED?style=for-the-badge)](#screens)
+[![Architecture](https://img.shields.io/badge/Architecture-334155?style=for-the-badge)](#architecture)
+[![API](https://img.shields.io/badge/API-0D9488?style=for-the-badge)](#api-reference)
+[![Security](https://img.shields.io/badge/Security-16A34A?style=for-the-badge)](#security)
 
-[![Security](https://img.shields.io/badge/Security-111827?style=for-the-badge)](#-security)
-[![Quick Start](https://img.shields.io/badge/Quick_Start-ea580c?style=for-the-badge)](#-quick-start)
-[![Configuration](https://img.shields.io/badge/Configuration-ea580c?style=for-the-badge)](#️-configuration)
-[![Testing](https://img.shields.io/badge/Testing-111827?style=for-the-badge)](#-testing)
-[![Troubleshooting](https://img.shields.io/badge/Troubleshooting-ea580c?style=for-the-badge)](#-troubleshooting)
+[![Quick Start](https://img.shields.io/badge/Quick_Start-2563EB?style=for-the-badge)](#quick-start)
+[![Configuration](https://img.shields.io/badge/Configuration-9333EA?style=for-the-badge)](#configuration)
+[![Testing](https://img.shields.io/badge/Testing-0891B2?style=for-the-badge)](#testing)
+[![Troubleshooting](https://img.shields.io/badge/Troubleshooting-EA580C?style=for-the-badge)](#troubleshooting)
 
 </div>
 
 ---
+
+<a id="about"></a>
 
 ## 📖 About
 
@@ -33,21 +36,23 @@
 
 It combines intelligent message handling, multi-agent orchestration, automated response generation, ticket management, and human-in-the-loop support.
 
-Each message goes through five LangGraph agents:
+Each customer message passes through five LangGraph agents:
 
-| Step | Responsibility |
+| Agent | Responsibility |
 |---|---|
-| 🔍 **Triage Agent** | Identifies issue, department and priority |
+| 🔍 **Triage Agent** | Identifies issue intent, category, department and priority |
 | 🗃️ **Context Agent** | Retrieves relevant FAQs, conversation history and authorized order details |
-| 🧩 **Resolution Agent** | Determines whether to answer, clarify or escalate |
+| 🧩 **Resolution Agent** | Determines whether to answer, request clarification or escalate |
 | ✍️ **Response Agent** | Generates a customer-facing reply |
-| ✅ **Quality Assurance Agent** | Checks accuracy, policy and tone |
+| 🛡️ **Quality Assurance Agent** | Checks accuracy, policy compliance and tone |
 
 > 💡 A password reset question can receive an automatic answer, while a duplicate payment issue is routed to the Billing team.
 
+<a id="features"></a>
+
 ## ✨ Features
 
-| 👤 Customers | 🎧 Support Team | 🤖 Automation |
+| 👤 Customer Experience | 🎧 Support Team | 🤖 AI & Automation |
 |---|---|---|
 | Web chat and email support | Ticket search and department queues | FAQ-based automatic answers |
 | Ticket status and history | Replies, internal notes and assignment | AI-generated reply drafts |
@@ -55,7 +60,9 @@ Each message goes through five LangGraph agents:
 | Star ratings and feedback | Test chat and agent logs | Duplicate-ticket protection |
 | Light and dark mode | Ticket activity and audit logs | Automated response quality checks |
 
-## 🖥️ Screens
+<a id="screens"></a>
+
+## 🖥️ Application Screens
 
 | Screen | Description |
 |---|---|
@@ -69,9 +76,9 @@ Each message goes through five LangGraph agents:
 | 📧 **Email** | Listener controls, test email and email activity logs |
 | 🧾 **Activity Log** | Ticket and FAQ changes with user attribution |
 
-## 🧭 Architecture
+<a id="architecture"></a>
 
-<div align="center">
+## 🧭 System Architecture
 
 ```mermaid
 flowchart TD
@@ -122,7 +129,7 @@ flowchart TD
     style ORCH fill:#080f1c,stroke:#4c8dff,color:#ffffff
 ```
 
-</div>
+### Architecture Components
 
 | Component | Responsibility |
 |---|---|
@@ -137,41 +144,28 @@ flowchart TD
 | Decision Router | Chooses automatic resolution or human escalation |
 | Database, Logs & Monitoring | PostgreSQL and audit logs |
 
-**Department queues:** `technical_support` · `billing_payments` · `delivery_logistics` · `returns_refunds` · `account_management` · `dead_letter`
-
-
-
-| Component | Responsibility |
-|---|---|
-| Customer Interface | Web chat, dashboard, REST API and email |
-| Ticket Management Layer | Input validation, classification and ticket creation |
-| Multi-Agent Orchestrator | LangGraph execution, state management, routing and retries |
-| Triage Agent | Intent, category and priority |
-| Context Agent | FAQ, conversation and customer context |
-| Resolution Agent | Identifies suitable solutions and escalation requirements |
-| Response Agent | Generates customer replies |
-| Quality Assurance Agent | Checks accuracy, policy and tone |
-| Decision Router | Routes approved responses or escalates to human agents |
-| Database and Monitoring | PostgreSQL, application logs and audit records |
-
 The quality assurance checks are rule-based. RabbitMQ handles department ticket queues and dead-letter processing.
 
-**Department queues:**
+**Department Queues**
 
 `technical_support` · `billing_payments` · `delivery_logistics` · `returns_refunds` · `account_management` · `dead_letter`
 
+<a id="technology-stack"></a>
+
 ## 🧰 Technology Stack
 
-| Area | Technology |
+| Layer | Technology |
 |---|---|
 | Backend API | Python, FastAPI |
 | AI Workflow | LangGraph, LangChain, Groq (`openai/gpt-oss-120b`) |
 | Database | Supabase PostgreSQL, SQLAlchemy, Alembic |
 | Messaging | RabbitMQ, Dead-Letter Queue |
-| Cache and Tracing | Redis, LangSmith |
+| Cache & Tracing | Redis, LangSmith |
 | Staff Console | React, Vite, Tailwind CSS |
 | Customer Chat | HTML, CSS, JavaScript |
 | Testing | Pytest, Mock AI, SQLite |
+
+<a id="quick-start"></a>
 
 ## 🚀 Quick Start
 
@@ -184,6 +178,16 @@ The quality assurance checks are rule-based. RabbitMQ handles department ticket 
 - Docker Compose (optional)
 - Gmail credentials (optional, for email support)
 
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/maheshLEO4/customer-support-system.git
+
+cd customer-support-system
+```
+
+### 2. Configure Environment Variables
+
 Create your environment file:
 
 ```bash
@@ -193,6 +197,8 @@ cp .env.example .env
 Configure the required environment variables before starting the application.
 
 ### 🐳 Option A: Docker
+
+Start the application:
 
 ```bash
 docker compose up --build
@@ -206,8 +212,11 @@ docker compose run --rm api python -m app.auth you@example.com admin
 
 ### ⚡ Option B: Local Setup with uv
 
+Create the environment and install dependencies:
+
 ```bash
 uv venv --python 3.12
+
 uv pip install -r requirements.txt
 ```
 
@@ -215,8 +224,10 @@ Build the frontend:
 
 ```bash
 cd frontend
+
 npm ci
 npm run build
+
 cd ..
 ```
 
@@ -248,7 +259,7 @@ uv run --env-file .env python -m app.worker
 
 ### Application URLs
 
-| Page | URL |
+| Application | URL |
 |---|---|
 | 💬 Customer Chat | http://localhost:8000 |
 | 🖥️ Staff Console | http://localhost:8000/console |
@@ -257,7 +268,9 @@ uv run --env-file .env python -m app.worker
 > [!IMPORTANT]
 > Enable Row Level Security (RLS) on your Supabase tables before adding real customer data. Review the access policies carefully. Enabling RLS alone does not automatically grant the intended access.
 
-## 📧 Email Flow
+<a id="email-flow"></a>
+
+## 📧 Email Support
 
 The Gmail listener allows customers to receive support through email using the same AI workflow as web chat.
 
@@ -272,6 +285,8 @@ Failed email sends are retried up to five times while the application is running
 
 **Limitations:** Attachments are not processed. Order details are not sent through email because sender addresses can be forged.
 
+<a id="safeguards"></a>
+
 ## 🛡️ Safeguards
 
 - Failed quality checks prevent certain unsupported claims from reaching customers.
@@ -280,6 +295,8 @@ Failed email sends are retried up to five times while the application is running
 - Tickets are saved before queueing, reducing the impact of RabbitMQ outages.
 - Queue messages that repeatedly fail are routed to the dead-letter queue.
 - Customer order information is restricted to authenticated owners.
+
+<a id="configuration"></a>
 
 ## ⚙️ Configuration
 
@@ -300,13 +317,15 @@ Failed email sends are retried up to five times while the application is running
 > [!WARNING]
 > LangSmith tracing can send customer messages to an external service. Enable it only when your data-handling requirements permit this.
 
-## 👥 Roles
+<a id="roles"></a>
+
+## 👥 User Roles
 
 | Role | Permissions |
 |---|---|
 | 🔴 `admin` | All staff actions, FAQ management and email controls |
 | 🟠 `agent` | Ticket management, reply drafts, test chat and logs |
-| ⚫ `customer` | Own conversations and authorized order information |
+| 🔵 `customer` | Own conversations and authorized order information |
 
 Create an account:
 
@@ -314,14 +333,20 @@ Create an account:
 python -m app.auth EMAIL ROLE
 ```
 
+<a id="tickets"></a>
+
 ## 🎫 Ticket Lifecycle
 
 `Open` → `Assigned` → `In Progress` ⇄ `Pending Customer` / `Pending Internal Team` → `Resolved` → `Closed`
+
+### Ticket Handling
 
 - General questions are answered without creating tickets.
 - Follow-up messages are attached to an existing open ticket.
 - A clearly different issue creates a separate ticket.
 - A resolved issue repeated in the same conversation can reopen its ticket.
+
+### Department Routing
 
 | Department | Typical Issues | Queue |
 |---|---|---|
@@ -333,11 +358,15 @@ python -m app.auth EMAIL ROLE
 
 Greetings and thank-you messages are handled directly without invoking the AI workflow.
 
+<a id="knowledge-base"></a>
+
 ## 📚 Knowledge Base & Prompts
 
 - **FAQs:** Initially loaded from `data/faq_knowledge_base.xlsx` when the FAQ table is empty. Edit them later through the staff console.
 - **Prompts:** Stored in `app/prompts/` (`triage.txt`, `response.txt`, `draft.txt`). Restart the application after changing them.
 - **Orders:** Add records to the `orders` table. Order details are available only to the authenticated customer who owns them.
+
+<a id="faq-data"></a>
 
 ## 📊 FAQ Data
 
@@ -358,9 +387,11 @@ VALUES
 ('A1001', 'customer@example.com', 'confirmed', 'paid', 'in transit');
 ```
 
+<a id="api-reference"></a>
+
 ## 🔌 API Reference
 
-| Method and Path | Purpose | Access |
+| Method & Path | Purpose | Access |
 |---|---|---|
 | `POST /login` | Sign in | Public |
 | `POST /chat` | Send customer message | Public or customer |
@@ -386,9 +417,13 @@ VALUES
 
 Interactive API documentation is available at `/docs`.
 
+<a id="database"></a>
+
 ## 🗄️ Database Tables
 
 `users` · `conversations` · `messages` · `tickets` · `ticket_events` · `faq_entries` · `support_categories` · `orders` · `feedback` · `email_messages` · `audit_logs`
+
+<a id="security"></a>
 
 ## 🔐 Security
 
@@ -402,6 +437,8 @@ Interactive API documentation is available at `/docs`.
 - Customer messages and FAQs are treated as data in AI prompts.
 - `.env` is excluded from Git.
 
+<a id="project-structure"></a>
+
 ## 🗂️ Project Structure
 
 ```text
@@ -414,6 +451,8 @@ data/         FAQ knowledge base workbook
 docs/         Architecture documentation and images
 ```
 
+<a id="testing"></a>
+
 ## 🧪 Testing
 
 Build the staff console before running the tests.
@@ -424,6 +463,8 @@ The test suite uses a mock AI and SQLite. It does not verify live Groq, Gmail, S
 uv run python -m pytest -q
 ```
 
+<a id="troubleshooting"></a>
+
 ## 🛠️ Troubleshooting
 
 | Problem | What to Check |
@@ -433,6 +474,8 @@ uv run python -m pytest -q
 | Staff console does not load | Run `npm run build` inside `frontend/` |
 | Sign-in fails | Check `SECRET_KEY` and confirm the account exists |
 | Tickets remain queued | Confirm RabbitMQ and the worker are running |
+
+<a id="project-status"></a>
 
 ## ⚠️ Project Status
 
@@ -451,6 +494,8 @@ Before real-world deployment:
 
 <div align="center">
 
-**AI-assisted customer support with intelligent ticket routing and human oversight.**
+### Built with AI, automation and human oversight.
+
+<sub>Customer Support System · Intelligent Ticket Management</sub>
 
 </div>
